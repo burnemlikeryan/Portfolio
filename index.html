@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ryan Burnham portfolio</title>
-<meta name="claude:search" content="An interactive one-page portfolio for Ryan Burnham, who builds automations and business systems. A light switch turns the whole page from day to night, and visitors can try small demos of his projects: sending a test lead, checking a report, approving an AI reply and swapping lesson tokens.">
+<meta name="claude:search" content="An interactive one-page portfolio for Ryan Burnham, who builds automations and business systems. A light switch turns the whole page from day to night, and visitors can try small demos of his projects: sending a test lead, checking a report, approving an AI reply and teaching a skill to earn a token.">
 <meta name="description" content="Ryan Burnham builds automations that take repetitive work off a team. Try them on the page.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
@@ -31,7 +31,7 @@ nav{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center}nav b{margin-right
 .sw i{flex:none;width:60px;height:84px;border-radius:7px;background:#f3f6fa;display:grid;place-items:center;box-shadow:0 4px 0 #0c3a77}
 .sw i::after{content:"";width:28px;height:50px;border-radius:4px;background:linear-gradient(#c9d4df,#fff 45%);box-shadow:0 0 0 2px #b5c3d1}
 .off .sw i::after{background:linear-gradient(#fff 55%,#c9d4df)}
-.pic{display:block;width:100%;height:320px}
+.pic{display:block;width:100%;height:clamp(320px,55vw,500px)}
 .lit,.night{transition:opacity .35s}.off .lit{opacity:0}.night{opacity:0}.off .night{opacity:1}
 @media(min-width:900px){.hero{height:660px}.pic{position:absolute;inset:0;height:100%}}
 @media(max-width:480px){nav b{flex-basis:100%}}
@@ -61,7 +61,8 @@ nav{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center}nav b{margin-right
 .redb{background:var(--red);color:#fff}.redb .small{color:#ffe3dc}
 .purse{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:24px;text-align:center}.purse .card{padding:18px 8px}
 .coins{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:40px;margin-top:12px}.coins i{width:36px;height:36px;border-radius:50%;background:#ffe14d;border:4px solid #c99a16}
-.redb button{background:#fff;color:#13202f}
+.redb button,.go{background:#fff;color:#13202f}.go{display:inline-flex;align-items:center;min-height:46px;padding:10px 18px;border-radius:8px;font-weight:600;background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff;text-decoration:none}
+.purse .card{border:4px solid transparent}.purse .hot{border-color:#ffe14d}.purse p{margin:14px auto 0}.say2{margin-top:16px;font-weight:600;font-size:19px}
 .end{background:var(--wall);color:#fff}.end a{display:inline-block;padding:10px 0;margin-right:28px;font-weight:600;font-size:19px;overflow-wrap:anywhere}
 @media(max-width:800px){.head,.pair{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:minmax(0,1fr)}.flow li{padding:0 0 22px 44px}.flow li::after{left:11px;right:auto;top:16px;bottom:-6px;width:6px;height:auto}.log{min-height:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
@@ -115,9 +116,11 @@ nav{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center}nav b{margin-right
 <p class="small tools">Node.js, Gemini API, WhatsApp, Gmail, Google Sheets. These messages are examples and nothing is really sent.</p></div></section>
 
 <section class="band redb"><div class="in">
-<div class="head"><h2>TradeTime: pay for a lesson with your own skills</h2><p>A marketplace I'm building where people teach each other and pay in tokens. The token is held safely until the lesson is finished. It's a prototype and hasn't launched yet.</p></div>
-<div class="purse" id="purse"></div><button id="tt" type="button"></button>
-<p class="small tools">Next.js, TypeScript, Supabase, Stripe, Daily.co</p></div></section>
+<div class="head"><h2>TradeTime: teach French, learn guitar</h2><p>I'm building a community where skills are the currency, not money. Teach someone what you know and you earn a token. Spend it learning something completely different, from anyone. The sign-up list is open and the beta is on its way.</p></div>
+<div class="bar"><div><label for="can">I can teach</label><select id="can"><option>French</option><option>Cooking</option><option>Video editing</option><option>Automation</option></select></div><div><label for="want">I want to learn</label><select id="want"><option>Guitar</option><option>Photography</option><option>Spanish</option><option>Drawing</option></select></div></div>
+<div class="purse"><div class="card" id="c0"><h3 id="teach"></h3><p id="teachs"></p></div><div class="card" id="c1"><h3>Your tokens</h3><div class="coins" id="coin" role="img"></div></div><div class="card" id="c2"><h3 id="learn"></h3><p id="learns"></p></div></div>
+<div class="row"><button id="tt" type="button"></button><a class="go" href="https://tradetime.app">Visit TradeTime</a></div><p class="say2" id="tts" role="status"></p>
+<p class="small tools">Next.js, TypeScript, Supabase, Daily.co</p></div></section>
 
 <section class="band" id="how"><div class="in head" style="margin-bottom:0;align-items:start"><h2>I started out as an electrician. I still work like one.</h2><div><p>Learn how it should work, find where it stops, fix it, then test it properly.</p><p style="margin-top:14px">I'm self-taught, and AI tools write most of the code in my larger projects. I work out the problem, set the rules, direct the build and test it until people can rely on it.</p></div></div></section>
 </main>
@@ -146,8 +149,10 @@ const load=()=>{$('inm').textContent=m[q][0];$('draft').value=m[q][1];$('st').te
 const end=t=>{$('st').textContent=t;$('ok').disabled=$('no').disabled=$('draft').disabled=true};
 $('ok').onclick=()=>end($('draft').value.trim()===m[q][1]?'Approved and sent.':'Sent with your changes.');$('no').onclick=()=>end('Dismissed. Nothing was sent.');$('nx').onclick=()=>{q=(q+1)%m.length;load()};load();
 
-const s=[[3,0,1,'Book a lesson'],[2,1,1,'Finish the lesson'],[2,0,2,'Start again']];let p=0;
-const coins=()=>{$('purse').innerHTML=['You','Held safely','Teacher'].map((n,i)=>`<div class="card"><h3>${n}</h3><div class="coins" role="img" aria-label="${s[p][i]} tokens">${'<i></i>'.repeat(s[p][i])}</div></div>`).join('');$('tt').textContent=s[p][3]};
-$('tt').onclick=()=>{p=(p+1)%3;coins()};coins()}
+let p=0;
+const swap=()=>{const low=x=>/French|Spanish/.test(x)?x:x.toLowerCase(),c=low($('can').value),l=low($('want').value);$('teach').textContent='Teach '+c;$('learn').textContent='Learn '+l;$('teachs').textContent=p?'Taught':'Not yet';$('learns').textContent=p>1?'Learnt':'Not yet';
+$('coin').innerHTML=p===1?'<i></i>':'';$('coin').setAttribute('aria-label',p===1?'1 token':'No tokens');['c0','c1','c2'].forEach((k,i)=>$(k).classList.toggle('hot',i===p));
+$('tt').textContent=[`Teach ${c}`,`Spend it learning ${l}`,'Start again'][p];$('tts').textContent=['Everyone starts by sharing something they know.',`You taught ${c} and earned a token.`,`You learnt ${l}, and no money changed hands.`][p]};
+$('tt').onclick=()=>{p=(p+1)%3;swap()};$('can').onchange=$('want').onchange=()=>{p=0;swap()};swap()}
 </script>
 </body></html>
