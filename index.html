@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ryan Burnham portfolio</title>
+<meta name="claude:search" content="An interactive one-page portfolio for Ryan Burnham, who builds automations and business systems. A light switch turns the whole page from day to night, and visitors can try small demos of his projects: sending a test lead, checking a report, approving an AI reply and swapping lesson tokens.">
+<meta name="description" content="Ryan Burnham builds automations that take repetitive work off a team. Try them on the page.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#13202f;--soft:#4a5a6b;--wall:#1560bd;--panel:#eaf1f9;--card:#fff;--line:#c5d2e0;--blue:#1560bd;--sun:#ffe14d;--red:#b93220;--ok:#14713d}
+:root.off{color-scheme:dark;--bg:#0b1625;--ink:#eaf1f8;--soft:#a9bacb;--wall:#0a1a33;--panel:#13243a;--card:#1b304b;--line:#37506e;--blue:#7db4f5;--sun:#e3c53a;--red:#7d2216;--ok:#6fd49a}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,"Segoe UI",sans-serif;overflow-x:clip;transition:background .4s,color .4s}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,"Arial Narrow",sans-serif;line-height:1.06;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5vw,60px);font-weight:700}h2{font-size:clamp(30px,3.8vw,44px)}h3{font-size:19px;line-height:1.2}
+p{margin:0;max-width:62ch}a{color:inherit;text-underline-offset:4px}
+.band{padding:clamp(48px,6vw,88px) max(5vw,20px);transition:background .4s}.in{max-width:1160px;margin:auto}
+button,select,textarea{font:600 16px/1.3 Barlow,"Segoe UI",sans-serif;min-height:46px;border-radius:8px}
+button{border:0;padding:10px 18px;background:#1560bd;color:#fff;cursor:pointer}button:hover{filter:brightness(1.1)}button:disabled{opacity:.45;cursor:default}
+button.alt{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}textarea{font-weight:400;resize:vertical;display:block}
+:focus-visible{outline:3px solid #ff9d2e;outline-offset:3px}label{font-weight:600;display:block;margin-bottom:6px}
+
+.hero{position:relative;background:var(--wall);color:#fff;transition:background .4s;overflow:hidden}
+.hero .top{position:relative;z-index:1;padding:20px max(5vw,20px) 0}
+nav{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center}nav b{margin-right:auto;font-size:19px}nav a{padding:11px 0}
+.say{max-width:500px;padding-top:clamp(28px,8vw,104px)}.say p{font-size:19px;margin:18px 0 26px}
+.sw{display:flex;align-items:center;gap:16px;background:none;padding:0;text-align:left;font-size:18px}.sw:hover{filter:none}
+.sw i{flex:none;width:60px;height:84px;border-radius:7px;background:#f3f6fa;display:grid;place-items:center;box-shadow:0 4px 0 #0c3a77}
+.sw i::after{content:"";width:28px;height:50px;border-radius:4px;background:linear-gradient(#c9d4df,#fff 45%);box-shadow:0 0 0 2px #b5c3d1}
+.off .sw i::after{background:linear-gradient(#fff 55%,#c9d4df)}
+.pic{display:block;width:100%;height:320px}
+.lit,.night{transition:opacity .35s}.off .lit{opacity:0}.night{opacity:0}.off .night{opacity:1}
+@media(min-width:900px){.hero{height:660px}.pic{position:absolute;inset:0;height:100%}}
+@media(max-width:480px){nav b{flex-basis:100%}}
+
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 56px;align-items:end;margin-bottom:32px}
+.small{font-size:15px;color:var(--soft)}.tools{margin-top:22px}
+.demo{background:var(--panel);border-radius:14px;padding:clamp(18px,2.6vw,32px);transition:background .4s}
+.bar{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin-bottom:28px}.bar>div{flex:0 1 240px}
+.flow{list-style:none;margin:0 0 28px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.flow li{position:relative;padding:44px 14px 0 0;font-weight:600;line-height:1.25}.flow span{display:block;font-weight:400;font-size:15px;color:var(--soft);margin-top:4px}
+.flow li::before{content:"";position:absolute;z-index:1;left:0;top:2px;width:28px;height:28px;border-radius:50%;background:var(--card);border:5px solid var(--line);transition:.3s}
+.flow li::after{content:"";position:absolute;left:14px;right:-14px;top:13px;height:6px;background:var(--line);transition:.3s}.flow li:last-child::after{display:none}
+.flow .on::before{background:var(--sun);border-color:#a9622f;box-shadow:0 0 0 6px color-mix(in srgb,var(--sun) 45%,transparent)}.flow .run::after{background:#a9622f}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.card{background:var(--card);color:var(--ink);border-radius:10px;padding:20px;transition:background .4s}
+.msg{background:#d9f7c8;color:#13202f;border-radius:4px 14px 14px 14px;padding:12px 14px;margin:12px 0 0;max-width:34ch}.msg button{margin-top:10px;width:100%}
+.log{list-style:none;margin:10px 0 0;padding:0;font-size:16px;min-height:170px}.log li{padding:7px 0;border-top:1px solid var(--line)}
+.msg button:disabled{opacity:1;background:#14713d}.pic [stroke="#0a1626"]{transition:stroke .35s}.off .pic [stroke="#0a1626"]{stroke:#4a6385}
+.wait{color:var(--soft);margin-top:12px}
+
+.yellow{background:#ffe14d;color:#13202f}.off .yellow{background:#d9bb35}.yellow .small{color:#3d3a1c}
+.count{display:flex;align-items:center;gap:12px;margin-top:10px}.count output{font:700 44px/1 "Barlow Semi Condensed",sans-serif;width:1.5em;text-align:center}.count button{width:48px;padding:0;font-size:24px}
+.track{height:16px;border-radius:8px;background:var(--panel);overflow:hidden;margin-top:14px}.track i{display:block;height:100%;background:#1560bd;transition:width .2s}
+.stamp{margin-top:20px;padding:18px 20px;border-radius:10px;background:#14713d;color:#fff;font-weight:600;font-size:19px}.stamp.no{background:#b93220}
+.in-msg{background:var(--panel);border-radius:4px 14px 14px 14px;padding:12px 14px;margin:10px 0 18px}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}.done{margin-top:14px;font-weight:600;color:var(--ok);min-height:1.5em}
+.redb{background:var(--red);color:#fff}.redb .small{color:#ffe3dc}
+.purse{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:24px;text-align:center}.purse .card{padding:18px 8px}
+.coins{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:40px;margin-top:12px}.coins i{width:36px;height:36px;border-radius:50%;background:#ffe14d;border:4px solid #c99a16}
+.redb button{background:#fff;color:#13202f}
+.end{background:var(--wall);color:#fff}.end a{display:inline-block;padding:10px 0;margin-right:28px;font-weight:600;font-size:19px;overflow-wrap:anywhere}
+@media(max-width:800px){.head,.pair{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:minmax(0,1fr)}.flow li{padding:0 0 22px 44px}.flow li::after{left:11px;right:auto;top:16px;bottom:-6px;width:6px;height:auto}.log{min-height:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero" id="top"><div class="top"><div class="in">
+<nav aria-label="Main"><b>Ryan Burnham</b><a href="#work">Projects</a><a href="#how">How I work</a><a href="#contact">Contact</a></nav>
+<div class="say"><h1>I find what slows a team down, then build the fix.</h1>
+<p>I connect the tools a business already uses, so the repetitive work gets done without anyone chasing it.</p>
+<button class="sw" id="sw" type="button" aria-pressed="true"><i aria-hidden="true"></i><span id="swt">Lights on. Try the switch.</span></button></div>
+</div></div>
+<svg class="pic" viewBox="0 0 1200 660" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="A workbench under a lamp with a laptop, a phone and a toolbox, beside a window looking over London">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0" stop-opacity=".8"/><stop offset="1" stop-color="#ffe14d" stop-opacity=".1"/></linearGradient>
+<linearGradient id="day" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd0f5"/><stop offset="1" stop-color="#e3f4fd"/></linearGradient>
+<linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#101a45"/><stop offset="1" stop-color="#4b3f7d"/></linearGradient><clipPath id="w"><rect x="960" y="110" width="200" height="220"/></clipPath></defs>
+<rect x="948" y="98" width="224" height="244" rx="4" fill="#f3f6fa"/>
+<g clip-path="url(#w)"><path d="M960 110h200v220H960Z" fill="url(#day)"/><path class="night" d="M960 110h200v220H960Z" fill="url(#dusk)"/>
+<circle class="lit" cx="1005" cy="155" r="17" fill="#ffe14d"/><g class="night"><circle cx="1005" cy="155" r="16" fill="#f6f1d3"/><circle cx="1012" cy="150" r="14" fill="#1b2150"/><path d="M1065 140h3v3h-3ZM1128 165h3v3h-3ZM1046 188h3v3h-3ZM1098 126h3v3h-3Z" fill="#fff"/></g>
+<path d="M960 330v-62h28v-22h26v36h16v-52l16-74 16 74v48h18v-34q14-40 28 0v44h20v-30h32v72Z" fill="#33588a"/><path class="night" d="M970 280h6v7h-6ZM995 258h6v7h-6ZM1000 276h6v7h-6ZM1043 250h6v7h-6ZM1043 268h6v7h-6ZM1092 262h6v7h-6ZM1140 274h6v7h-6ZM1126 290h6v7h-6Z" fill="#ffe14d"/></g>
+<path d="M1060 110v220M960 220h200" stroke="#f3f6fa" stroke-width="8"/><rect x="938" y="338" width="244" height="14" rx="3" fill="#dbe4ed"/>
+<g fill="none" stroke="#e2452f" stroke-width="8"><circle cx="612" cy="262" r="46"/><circle cx="612" cy="262" r="34"/><circle cx="612" cy="262" r="22"/><path d="M658 268q22 40-4 78"/></g><path d="M604 206h16v14h-16Z" fill="#dbe4ed"/>
+<path class="lit" d="M752 210 540 560h520L848 210Z" fill="url(#g)"/>
+<path d="M800 0V150" stroke="#0a1626" stroke-width="7"/><path d="M764 148h72l44 64H720Z" fill="#ffe14d"/><path d="M806 148h30l44 64h-52Z" fill="#d9b51c"/><circle cx="800" cy="218" r="21" fill="#7f98b5"/><circle class="lit" cx="800" cy="218" r="21" fill="#fffbe0"/>
+<rect y="556" width="1200" height="28" fill="#b06a35"/><rect y="584" width="1200" height="76" fill="#7a3f17"/>
+<rect x="686" y="386" width="228" height="152" rx="10" fill="#0a1626"/><rect x="697" y="397" width="206" height="130" fill="#fff"/><path d="M714 512v-28h24v28ZM750 512v-48h24v48ZM786 512v-40h24v40ZM822 512v-66h24v66Z" fill="#1560bd"/><path d="M858 512v-90h24v90Z" fill="#e2452f"/><path d="M662 540h276l20 16H642Z" fill="#cfd9e4"/>
+<rect x="566" y="446" width="62" height="110" rx="10" fill="#0a1626"/><rect x="573" y="455" width="48" height="90" rx="3" fill="#e9f7e1"/><path d="M578 463h30v12h-30ZM586 481h31v18h-31ZM578 505h26v12h-26Z" fill="#58b368"/>
+<path d="M1030 452v-24q0-14 14-14h46q14 0 14 14v24" fill="none" stroke="#0a1626" stroke-width="11"/><rect x="972" y="452" width="190" height="104" rx="7" fill="#e2452f"/><path d="M1100 452h55q7 0 7 7v90q0 7-7 7h-75Z" fill="#b93220"/><rect x="972" y="484" width="190" height="9" fill="#7f1f12"/><rect x="1054" y="474" width="27" height="29" rx="3" fill="#ffe14d"/>
+</svg></header>
+
+<main id="work">
+<section class="band"><div class="in">
+<div class="head"><h2>From job advert to booked interview</h2><p>I built 25 Zapier automations that bring in applicants and get them booked. Every stage is noted on their Salesforce record, so anyone can see what's happened.</p></div>
+<div class="demo"><div class="bar"><div><label for="src">Where did they apply?</label><select id="src"><option>Facebook</option><option>LinkedIn</option><option>Reed</option><option>eFinancialCareers</option><option>GoHire</option></select></div><button id="go" type="button">Send a test lead</button></div>
+<ol class="flow" id="flow"><li>Application<span>Details come in</span></li><li>Zapier<span>Picks them up</span></li><li>Salesforce<span>Record added</span></li><li>Email and WhatsApp<span>Booking link sent</span></li><li>Acuity<span>Interview booked</span></li></ol>
+<div class="pair"><div class="card"><h3>What the applicant gets</h3><p class="wait" id="wait" hidden>Waiting for the message…</p><div class="msg" id="msg">Hi Sam, thanks for applying. Choose a time for your interview here:<button id="book" type="button">Book a time</button></div></div>
+<div class="card"><h3>Salesforce notes</h3><ul class="log" id="log" aria-live="polite"></ul></div></div></div>
+<p class="small tools">Zapier, Salesforce, Acuity, WhatsApp, Gmail, Twilio, GoHire. Sam is made up.</p></div></section>
+
+<section class="band yellow"><div class="in">
+<div class="head"><h2>Reports that check themselves</h2><p>Nobody could see which clients had been called without opening every record. I started this system, set the rules and rolled it out. If the figures don't match, the report doesn't go.</p></div>
+<div class="pair"><div class="card"><h3>Calls the team logged</h3><div class="count"><button type="button" data-k="a" data-d="-1" aria-label="One fewer logged">−</button><output id="a">38</output><button type="button" data-k="a" data-d="1" aria-label="One more logged">+</button></div><div class="track"><i id="ta"></i></div></div>
+<div class="card"><h3>Calls in the report</h3><div class="count"><button type="button" data-k="b" data-d="-1" aria-label="One fewer in the report">−</button><output id="b">36</output><button type="button" data-k="b" data-d="1" aria-label="One more in the report">+</button></div><div class="track"><i id="tb"></i></div></div></div>
+<div class="stamp" id="stamp" role="status"></div>
+<p class="small tools">Google Apps Script, Forms, Sheets, Salesforce, Acuity. The team has logged thousands of real entries; these numbers are examples.</p></div></section>
+
+<section class="band"><div class="in">
+<div class="head"><h2>AI writes the reply. A person decides.</h2><p>This assistant read incoming WhatsApps and emails and drafted more than 1,000 replies from approved information. Nothing was sent until someone approved it.</p></div>
+<div class="demo"><div class="card"><h3>New message</h3><p class="in-msg" id="inm"></p><label for="draft">Drafted reply (you can edit it)</label><textarea id="draft" rows="3"></textarea>
+<div class="row"><button type="button" id="ok">Approve and send</button><button type="button" class="alt" id="no">Dismiss</button><button type="button" class="alt" id="nx">Next message</button></div><p class="done" id="st" role="status"></p></div></div>
+<p class="small tools">Node.js, Gemini API, WhatsApp, Gmail, Google Sheets. These messages are examples and nothing is really sent.</p></div></section>
+
+<section class="band redb"><div class="in">
+<div class="head"><h2>TradeTime: pay for a lesson with your own skills</h2><p>A marketplace I'm building where people teach each other and pay in tokens. The token is held safely until the lesson is finished. It's a prototype and hasn't launched yet.</p></div>
+<div class="purse" id="purse"></div><button id="tt" type="button"></button>
+<p class="small tools">Next.js, TypeScript, Supabase, Stripe, Daily.co</p></div></section>
+
+<section class="band" id="how"><div class="in head" style="margin-bottom:0;align-items:start"><h2>I started out as an electrician. I still work like one.</h2><div><p>Learn how it should work, find where it stops, fix it, then test it properly.</p><p style="margin-top:14px">I'm self-taught, and AI tools write most of the code in my larger projects. I work out the problem, set the rules, direct the build and test it until people can rely on it.</p></div></div></section>
+</main>
+
+<footer class="band end" id="contact"><div class="in"><h2>Got something slow, manual or broken?</h2><p style="margin:14px 0 12px">Tell me about it. I'm based in London.</p>
+<a href="mailto:burnemlikeryan@gmail.com">burnemlikeryan@gmail.com</a><a href="https://www.linkedin.com/in/ryan-burnham-b47599144/">LinkedIn</a><a href="https://github.com/burnemlikeryan">GitHub</a></div></footer>
+<script>
+{const $=i=>document.getElementById(i),root=document.documentElement;
+$('sw').onclick=()=>{const off=root.classList.toggle('off');$('sw').setAttribute('aria-pressed',!off);$('swt').textContent=off?'Lights off. Laptop still going.':'Lights on.'};
+
+const li=[...$('flow').children];let timer=0;
+const note=t=>{const e=document.createElement('li');e.textContent=t;$('log').append(e)};
+const notes=()=>[`Applied through ${$('src').value}`,'Picked up by Zapier','Record added to Salesforce','Email and WhatsApp sent with booking link'];
+const light=n=>li.forEach((e,i)=>{e.classList.toggle('on',i<n);e.classList.toggle('run',i<n-1)});
+const show=n=>{light(n);note(notes()[n-1]);if(n===4){$('msg').hidden=false;$('wait').hidden=true;$('book').disabled=false;$('book').textContent='Book a time';$('go').disabled=$('src').disabled=false}};
+$('go').onclick=()=>{clearInterval(timer);$('log').textContent='';light(0);$('msg').hidden=true;$('wait').hidden=false;$('go').disabled=$('src').disabled=true;let n=1;show(1);timer=setInterval(()=>{show(++n);if(n===4)clearInterval(timer)},750)};
+$('book').onclick=()=>{light(5);note('Interview booked in Acuity');$('book').disabled=true;$('book').textContent='Booked for Tuesday, 11am'};
+for(let n=1;n<5;n++)show(n);
+
+const v={a:38,b:36};
+const rep=()=>{for(const k of 'ab'){$(k).textContent=v[k];$('t'+k).style.width=v[k]/50*100+'%'}const d=Math.abs(v.a-v.b);$('stamp').className='stamp'+(d?' no':'');$('stamp').textContent=d?`Held back: ${d} ${d===1?"call doesn't":"calls don't"} match. Can you fix it?`:'Everything matches. Report sent.'};
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{v[b.dataset.k]=Math.min(50,Math.max(0,v[b.dataset.k]+ +b.dataset.d));rep()});rep();
+
+const m=[["Hi, can I move my interview to Thursday?","Hi Sam, no problem. You can choose a new time using your booking link. Let me know if Thursday is full."],["Is the course online or in person?","Hi Priya, you can do either. Would you like me to send the details for both?"],["Sorry I missed your call, I was at work.","Hi Tom, that's fine. When is a good time to try you again?"]];let q=0;
+const load=()=>{$('inm').textContent=m[q][0];$('draft').value=m[q][1];$('st').textContent='';$('ok').disabled=$('no').disabled=$('draft').disabled=false};
+const end=t=>{$('st').textContent=t;$('ok').disabled=$('no').disabled=$('draft').disabled=true};
+$('ok').onclick=()=>end($('draft').value.trim()===m[q][1]?'Approved and sent.':'Sent with your changes.');$('no').onclick=()=>end('Dismissed. Nothing was sent.');$('nx').onclick=()=>{q=(q+1)%m.length;load()};load();
+
+const s=[[3,0,1,'Book a lesson'],[2,1,1,'Finish the lesson'],[2,0,2,'Start again']];let p=0;
+const coins=()=>{$('purse').innerHTML=['You','Held safely','Teacher'].map((n,i)=>`<div class="card"><h3>${n}</h3><div class="coins" role="img" aria-label="${s[p][i]} tokens">${'<i></i>'.repeat(s[p][i])}</div></div>`).join('');$('tt').textContent=s[p][3]};
+$('tt').onclick=()=>{p=(p+1)%3;coins()};coins()}
+</script>
+</body></html>
